@@ -1,0 +1,38 @@
+name: Cask CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate (${{ matrix.runner }})
+    strategy:
+      fail-fast: false
+      matrix:
+        runner:
+          - macos-15
+          - macos-15-intel
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Tap local checkout
+        run: brew tap --custom-remote kkd927/kmux "$GITHUB_WORKSPACE"
+      - name: Check Cask style
+        run: brew style --cask kkd927/kmux/kmux
+      - name: Audit Cask
+        run: brew audit --cask --strict --online kkd927/kmux/kmux
+      - name: Install Cask
+        run: brew install --cask kkd927/kmux/kmux
+      - name: Verify installed app
+        run: test -d /Applications/kmux.app
+      - name: Uninstall Cask
+        if: always()
+        run: |
+          if brew list --cask kmux >/dev/null 2>&1; then
+            brew uninstall --cask kmux
+          fi
