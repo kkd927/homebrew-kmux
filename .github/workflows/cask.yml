@@ -20,14 +20,19 @@ jobs:
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v6
-      - name: Tap local checkout
-        run: brew tap --custom-remote kkd927/kmux "$GITHUB_WORKSPACE"
+      - name: Tap repository
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            brew tap --custom-remote kkd927/kmux "$GITHUB_WORKSPACE"
+          else
+            brew tap kkd927/kmux
+          fi
       - name: Check Cask style
         run: brew style --cask kkd927/kmux/kmux
       - name: Audit Cask
         run: brew audit --cask --strict --online kkd927/kmux/kmux
       - name: Install Cask
-        run: brew install --cask kkd927/kmux/kmux
+        run: brew install --cask kmux
       - name: Verify installed app
         run: test -d /Applications/kmux.app
       - name: Uninstall Cask
