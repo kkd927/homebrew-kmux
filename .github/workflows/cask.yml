@@ -18,6 +18,8 @@ jobs:
           - macos-15
           - macos-15-intel
     runs-on: ${{ matrix.runner }}
+    env:
+      HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v6
       - name: Tap repository
@@ -32,7 +34,7 @@ jobs:
       - name: Audit Cask
         run: brew audit --cask --strict --online kkd927/kmux/kmux
       - name: Install Cask
-        run: brew install --cask kmux
+        run: brew install --cask kkd927/kmux/kmux
       - name: Verify installed app
         run: test -d /Applications/kmux.app
       - name: Uninstall Cask

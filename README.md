@@ -8,8 +8,10 @@ Only stable `vX.Y.Z` releases are published through this Tap.
 
 ```bash
 brew tap kkd927/kmux
-brew install --cask kmux
+brew install --cask kkd927/kmux/kmux
 ```
+
+The fully qualified Cask name allows current Homebrew versions to trust this third-party Cask during the first install.
 
 ## Updates
 
