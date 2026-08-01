@@ -1,9 +1,9 @@
 cask "kmux" do
   arch arm: "arm64", intel: "x64"
 
-  version "1.0.0"
-  sha256 arm:   "58ee0a6c7e93b5e16f19208ff699dfa32d3aaaa03b360e567772d04a330ef278",
-         intel: "4f9b82419eca5f9f2d00037e464601d2d409f40ac17c6f602ef89fb7d409fbcf"
+  version "1.1.0"
+  sha256 arm:   "7039d7ce6b5714bddae4e06c154acb3d678645a372db6fabbf1fac73997dbe06",
+         intel: "e14d13dced1e4abbfc8a47866b23cc47b818d7840bfc12e3599d4aef71b9e7e8"
 
   url "https://github.com/kkd927/kmux/releases/download/v#{version}/kmux-#{version}-mac-#{arch}.dmg"
   name "kmux"
